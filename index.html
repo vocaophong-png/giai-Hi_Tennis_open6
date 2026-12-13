@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="Sơ đồ trực quan kiểu cây thư mục trên Canvas, lịch thi đấu 47 trận (4 bảng A-D, 3 sân, 3 ngày 05/01, 07/01, 09/01/2027), BXH tự động và nhánh Knock-out Phương án 1 (Tiệc Gala sau 18:03)." />
+
+    <meta property="og:title" content="Giải Quần Vợt Đôi 20 Cặp (v9 - Phương Án 1) — Sơ Đồ & Điều Hành" />
+
+    <meta property="og:description" content="42p/trận, nghỉ 5p • Bảng & TK chạm 6 bóng vàng • BK & CK TB7 cách 2 max 10 • Ngày 3 (09/01): 15:00–18:03, Tiệc Gala sau 18:03." />
+
+    <meta property="og:type" content="website" />
+
+    <title>Sơ Đồ Trực Quan Kiểu Cây Thư Mục Trên Canvas — Giải Quần Vợt 20 Cặp (v9)</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+
+        * {
+
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+        }
+
+        canvas {
+
+            display: block;
+
+            width: 100%;
+
+            height: 100%;
+
+            touch-action: none;
+
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-300 selection:text-slate-950">
+
+
+
+    <!-- =========================================================
+
+         HEADER & SUMMARY BAR
+
+    ========================================================== -->
+
+    <header class="bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-900 border-b border-white/10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+                <div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+
+                            HTML5 &lt;canvas&gt; Directory Tree • v9 (Phương Án 1)
+
+                        </span>
+
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+
+                            42p/Trận • Nghỉ 5p
+
+                        </span>
+
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/25 text-rose-200 border border-rose-400/40">
+
+                            09/01: 15:00–18:03 • Tiệc Gala sau 18:03
+
+                        </span>
+
+                    </div>
+
+                    <h1 class="text-xl sm:text-2xl font-black tracking-tight mt-1.5 text-white">
+
+                        Sơ Đồ Trực Quan Kiểu Cây Thư Mục Trên Canvas
+
+                    </h1>
+
+                    <p class="text-xs sm:text-sm text-emerald-100/80 mt-0.5">
+
+                        Giải Quần Vợt Đôi 20 Cặp • 4 Bảng (A, B, C, D) • 3 Sân (Sân 1, 2, 3) • 3 Ngày (05/01, 07/01, 09/01/2027)
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Quick Stats Pill -->
+
+                <div class="bg-white/5 border border-white/10 rounded-2xl px-4 py-2.5 text-xs space-y-0.5 shrink-0">
+
+                    <div class="font-extrabold text-amber-300">Thể thức &amp; Mốc chốt Phương án 1:</div>
+
+                    <div class="text-slate-200">Bảng &amp; TK: <strong>chạm 6, 40:40 bóng vàng</strong> • BK &amp; CK: <strong>TB7 cách 2 max 10</strong></div>
+
+                    <div class="text-rose-200">Ngày 3: <strong>15:00–18:03</strong> → <strong>Tiệc Gala sau 18:03</strong> (dự kiến 18:15)</div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Interactive Canvas Controls Toolbar -->
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+
+                <!-- Focus / View Filter -->
+
+                <div class="flex flex-wrap items-center gap-1.5">
+
+                    <span class="text-xs font-bold text-slate-400 mr-1">Chế độ xem cây:</span>
+
+                    <button type="button" onclick="setFocusMode('ALL')" id="btn-focus-ALL" class="focus-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
+
+                        Toàn bộ cây (v9)
+
+                    </button>
+
+                    <button type="button" onclick="setFocusMode('DAY1')" id="btn-focus-DAY1" class="focus-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
+
+                        Ngày 1 (05/01)
+
+                    </button>
+
+                    <button type="button" onclick="setFocusMode('DAY2')" id="btn-focus-DAY2" class="focus-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
+
+                        Ngày 2 (07/01)
+
+                    </button>
+
+                    <button type="button" onclick="setFocusMode('KNOCKOUT')" id="btn-focus-KNOCKOUT" class="focus-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
+
+                        Ngày 3 KO &amp; Gala (09/01)
+
+                    </button>
+
+                    <button type="button" onclick="setFocusMode('RULES')" id="btn-focus-RULES" class="focus-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
+
+                        Thể thức &amp; 4 Bảng
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- Tree Expand/Collapse, Zoom & PNG Export -->
+
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <button type="button" onclick="expandAllNodes()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 text-xs font-bold transition cursor-pointer">
+
+                        Mở tất cả
+
+                    </button>
+
+                    <button type="button" onclick="collapseToTopLevel()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 text-xs font-bold transition cursor-pointer">
+
+                        Thu gọn
+
+                    </button>
+
+                    <div class="inline-flex items-center rounded-xl bg-white/10 border border-white/15 overflow-hidden">
+
+                        <button type="button" onclick="adjustZoom(-0.12)" title="Thu nhỏ" class="px-2.5 py-1.5 hover:bg-white/15 text-xs font-black text-white transition cursor-pointer">
+
+                            −
+
+                        </button>
+
+                        <span id="zoom-readout" class="px-2 py-1.5 text-xs font-extrabold text-amber-300 border-x border-white/10 min-w-[52px] text-center">
+
+                            100%
+
+                        </span>
+
+                        <button type="button" onclick="adjustZoom(0.12)" title="Phóng to" class="px-2.5 py-1.5 hover:bg-white/15 text-xs font-black text-white transition cursor-pointer">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+                    <button type="button" onclick="resetCanvasView()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 text-xs font-bold transition cursor-pointer">
+
+                        Căn giữa
+
+                    </button>
+
+                    <button type="button" onclick="downloadCanvasPNG()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-sm transition cursor-pointer flex items-center gap-1.5">
+
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+
+                        Tải ảnh PNG
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================================
+
+         MAIN CANVAS WORKSPACE + MANAGEMENT WORKBENCH
+
+    ========================================================== -->
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-6">
+
+        <!-- Canvas Section -->
+
+        <section aria-label="Sơ đồ cây thư mục trên Canvas" class="flex flex-col gap-3">
+
+            <!-- Legend & Interaction Hint -->
+
+            <div class="bg-slate-900 border border-white/10 rounded-2xl px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
+
+                <div class="flex flex-wrap items-center gap-3 text-slate-300">
+
+                    <span class="font-extrabold text-white">Thao tác trên Canvas:</span>
+
+                    <span>📁 Bấm vào <strong>thư mục</strong> để mở/thu gọn</span>
+
+                    <span>🖱️ Kéo chuột / chạm vuốt để <strong>di chuyển sơ đồ</strong></span>
+
+                    <span>🔍 Cuộn chuột hoặc nút <strong>+/-</strong> để <strong>thu phóng</strong></span>
+
+                    <span>✨ Di chuột vào nút để xem <strong>chi tiết</strong></span>
+
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 font-semibold text-[11px]">
+
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Thư mục gốc / Nghỉ 5p</span>
+
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span> Ngày 1 (05/01) &amp; Bảng</span>
+
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400 inline-block"></span> Ngày 2 (07/01) &amp; Tứ kết</span>
+
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-purple-400 inline-block"></span> Bán kết (TB7)</span>
+
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Chung kết 18:03 &amp; Tiệc Gala</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Canvas Frame -->
+
+            <div id="canvas-wrapper" class="relative w-full h-[580px] sm:h-[640px] rounded-2xl border border-slate-800 bg-[#0b1120] shadow-2xl overflow-hidden">
+
+                <canvas id="tree-canvas"></canvas>
+
+
+
+                <!-- Floating Node Inspector Card -->
+
+                <div id="node-tooltip" class="hidden pointer-events-none absolute z-20 max-w-sm bg-slate-900/95 backdrop-blur border border-amber-400/40 text-slate-100 rounded-xl p-3.5 shadow-2xl text-xs space-y-1">
+
+                    <div id="tip-title" class="font-black text-amber-300 text-sm"></div>
+
+                    <div id="tip-meta" class="text-[11px] font-bold text-emerald-300"></div>
+
+                    <div id="tip-detail" class="text-slate-300 leading-relaxed pt-0.5"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Interactive Management Workbench (20 Pairs, Scores, Standings, KO Bracket & JSON) -->
+
+        <section aria-label="Quản lý 20 cặp đấu, tỷ số, bảng xếp hạng và nhánh đấu" class="bg-slate-900 border border-white/10 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
+
+                <div>
+
+                    <h2 class="text-lg sm:text-xl font-black text-white">
+
+                        Bảng Điều Hành 20 Cặp Đôi, Tỷ Số &amp; Nhánh Knock-out (v9)
+
+                    </h2>
+
+                    <p class="text-xs text-slate-300 mt-0.5">
+
+                        Sửa tên 20 cặp đôi tại một nơi để tự động cập nhật bảng xếp hạng 4 bảng A–D, lịch 40 trận vòng bảng và nhánh Knock-out. Tự lưu <code class="text-amber-300">localStorage</code> và hỗ trợ xuất/nhập JSON.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Data Persistence & JSON Actions -->
+
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <button type="button" onclick="saveStateToStorage(true)" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 text-xs font-extrabold transition cursor-pointer">
+
+                        Lưu localStorage
+
+                    </button>
+
+                    <button type="button" onclick="exportTournamentJSON()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/30 text-xs font-extrabold transition cursor-pointer">
+
+                        Xuất JSON
+
+                    </button>
+
+                    <label class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 text-xs font-extrabold transition cursor-pointer">
+
+                        Nhập JSON
+
+                        <input type="file" id="import-json-input" accept=".json,application/json" onchange="importTournamentJSON(event)" class="hidden" />
+
+                    </label>
+
+                    <button type="button" onclick="resetDemoData()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 text-xs font-extrabold transition cursor-pointer">
+
+                        Khôi phục mặc định
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Section Tabs -->
+
+            <div class="flex flex-wrap gap-2">
+
+                <button type="button" onclick="switchWorkTab('PAIRS')" id="tab-PAIRS" class="work-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+
+                    1. Sửa Tên 20 Cặp &amp; BXH 4 Bảng
+
+                </button>
+
+                <button type="button" onclick="switchWorkTab('SCORES')" id="tab-SCORES" class="work-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+
+                    2. Nhập Tỷ Số 40 Trận Vòng Bảng
+
+                </button>
+
+                <button type="button" onclick="switchWorkTab('BRACKET')" id="tab-BRACKET" class="work-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+
+                    3. Nhánh Knock-out &amp; Tiệc Gala (09/01)
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Tab 1: 20 Pairs Editor + 4 Groups Standings -->
+
+            <div id="panel-PAIRS" class="work-panel space-y-6">
+
+                <div>
+
+                    <h3 class="text-sm font-extrabold text-amber-300 mb-3">
+
+                        Danh Sách 20 Cặp Đôi (A1–A5, B1–B5, C1–C5, D1–D5) — Chỉnh sửa trực tiếp tên cặp
+
+                    </h3>
+
+                    <div id="pairs-editor-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                </div>
+
+
+
+                <div>
+
+                    <h3 class="text-sm font-extrabold text-emerald-300 mb-3">
+
+                        Bảng Xếp Hạng Tự Động 4 Bảng A, B, C, D (Top 2 Mỗi Bảng Vào Tứ Kết)
+
+                    </h3>
+
+                    <div id="standings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Tab 2: 40 Round-Robin Matches Score Entry -->
+
+            <div id="panel-SCORES" class="work-panel hidden space-y-4">
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+                    <div class="text-xs text-slate-300">
+
+                        Thể thức vòng bảng: <strong>1 set chạm 6 game, 40:40 đánh bóng vàng</strong> (mỗi trận 42 phút, nghỉ 5 phút giữa lượt/ca).
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <select id="filter-day-score" onchange="renderRoundRobinMatches()" class="bg-slate-800 border border-white/15 rounded-xl px-3 py-1.5 text-xs font-bold text-white">
+
+                            <option value="ALL">Tất cả 40 trận (05/01 &amp; 07/01)</option>
+
+                            <option value="DAY1">Ngày 1 — 05/01/2027 (18 trận • 16:00–20:47)</option>
+
+                            <option value="DAY2">Ngày 2 — 07/01/2027 (22 trận • 15:00–21:41)</option>
+
+                        </select>
+
+                        <select id="filter-group-score" onchange="renderRoundRobinMatches()" class="bg-slate-800 border border-white/15 rounded-xl px-3 py-1.5 text-xs font-bold text-white">
+
+                            <option value="ALL">Mọi bảng (A, B, C, D)</option>
+
+                            <option value="A">Bảng A</option>
+
+                            <option value="B">Bảng B</option>
+
+                            <option value="C">Bảng C</option>
+
+                            <option value="D">Bảng D</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div id="rr-matches-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+
+            </div>
+
+
+
+            <!-- Tab 3: Knockout Bracket (09/01/2027 - Phương án 1) -->
+
+            <div id="panel-BRACKET" class="work-panel hidden space-y-4">
+
+                <div class="bg-rose-950/40 border border-rose-400/30 rounded-xl p-3.5 text-xs text-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+
+                    <div>
+
+                        <strong class="text-rose-300">Mốc Chốt Ngày 09/01/2027 (Phương án 1 — 42p/trận, nghỉ 5p):</strong>
+
+                        Khai cuộc <strong>15:00</strong> → Kết thúc Chung kết lúc <strong>18:03</strong> → <strong>Tiệc Gala sau 18:03</strong> (dự kiến 18:15).
+
+                    </div>
+
+                    <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 font-extrabold shrink-0">
+
+                        BK &amp; CK: TB7 cách 2 max 10
+
+                    </span>
+
+                </div>
+
+                <div id="knockout-bracket-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- Toast Feedback -->
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-emerald-500 text-slate-950 px-4 py-2.5 rounded-xl shadow-lg text-xs font-extrabold pointer-events-none">
+
+        <span id="toast-msg">Đã cập nhật</span>
+
+    </div>
+
+
+
+    <script>
+
+        // =========================================================
+
+        // 0. TOURNAMENT DATA STATE (20 PAIRS, 40 RR + 7 KO, LOCALSTORAGE)
+
+        // =========================================================
+
+        const STORAGE_KEY = 'TENNIS_20_PAIRS_V9_PA1_STATE';
+
+
+
+        const DEFAULT_PAIRS = [
+
+            // Bảng A (A1..A5)
+
+            { code: 'A1', group: 'A', name: 'Cặp A1 (Minh - Khoa)' },
+
+            { code: 'A2', group: 'A', name: 'Cặp A2 (Hùng - Nam)' },
+
+            { code: 'A3', group: 'A', name: 'Cặp A3 (Tuấn - Đức)' },
+
+            { code: 'A4', group: 'A', name: 'Cặp A4 (Long - Hải)' },
+
+            { code: 'A5', group: 'A', name: 'Cặp A5 (Việt - Dũng)' },
+
+            // Bảng B (B1..B5)
+
+            { code: 'B1', group: 'B', name: 'Cặp B1 (Phúc - Tài)' },
+
+            { code: 'B2', group: 'B', name: 'Cặp B2 (Hoàng - Quang)' },
+
+            { code: 'B3', group: 'B', name: 'Cặp B3 (Thành - Kiên)' },
+
+            { code: 'B4', group: 'B', name: 'Cặp B4 (Đạt - Bảo)' },
+
+            { code: 'B5', group: 'B', name: 'Cặp B5 (Khánh - Sơn)' },
+
+            // Bảng C (C1..C5)
+
+            { code: 'C1', group: 'C', name: 'Cặp C1 (Trung - Hiếu)' },
+
+            { code: 'C2', group: 'C', name: 'Cặp C2 (Vinh - Lâm)' },
+
+            { code: 'C3', group: 'C', name: 'Cặp C3 (Bình - Toàn)' },
+
+            { code: 'C4', group: 'C', name: 'Cặp C4 (Thịnh - Trí)' },
+
+            { code: 'C5', group: 'C', name: 'Cặp C5 (Khoa - Phong)' },
+
+            // Bảng D (D1..D5)
+
+            { code: 'D1', group: 'D', name: 'Cặp D1 (Nghĩa - Tâm)' },
+
+            { code: 'D2', group: 'D', name: 'Cặp D2 (Hào - Vũ)' },
+
+            { code: 'D3', group: 'D', name: 'Cặp D3 (An - Huy)' },
+
+            { code: 'D4', group: 'D', name: 'Cặp D4 (Phát - Lộc)' },
+
+            { code: 'D5', group: 'D', name: 'Cặp D5 (Giang - Triết)' }
+
+        ];
+
+
+
+        function generateRoundRobinSchedule() {
+
+            const groups = ['A', 'B', 'C', 'D'];
+
+            const allGroupMatches = [];
+
+
+
+            // Generate 10 round-robin matches per 5-pair group using circle method
+
+            groups.forEach((grp) => {
+
+                const codes = [1, 2, 3, 4, 5].map(n => `${grp}${n}`);
+
+                const pairings = [];
+
+                for (let i = 0; i < codes.length; i++) {
+
+                    for (let j = i + 1; j < codes.length; j++) {
+
+                        pairings.push([codes[i], codes[j]]);
+
+                    }
+
+                }
+
+                pairings.forEach((p, idx) => {
+
+                    allGroupMatches.push({
+
+                        code: `${grp}-M${String(idx + 1).padStart(2, '0')}`,
+
+                        group: grp,
+
+                        p1: p[0],
+
+                        p2: p[1],
+
+                        s1: '',
+
+                        s2: ''
+
+                    });
+
+                });
+
+            });
+
+
+
+            // Interleave across groups so courts stay balanced (40 matches total)
+
+            const ordered = [];
+
+            for (let roundIdx = 0; roundIdx < 10; roundIdx++) {
+
+                groups.forEach((grp) => {
+
+                    const match = allGroupMatches.find(m => m.group === grp && m.code === `${grp}-M${String(roundIdx + 1).padStart(2, '0')}`);
+
+                    if (match) ordered.push(match);
+
+                });
+
+            }
+
+
+
+            // Assign exact Phương án 1 v9 schedule:
+
+            // Day 1 (05/01/2027): 16:00 - 20:47 (18 matches, 6 slots x 3 courts, 42m + 5m rest)
+
+            // Day 2 (07/01/2027): 15:00 - 21:41 (22 matches, 7 slots x 3 courts = 21 + match #40 ending 21:41, buffer up to 22:00)
+
+            const addMinutes = (baseStr, mins) => {
+
+                const [h, m] = baseStr.split(':').map(Number);
+
+                const total = h * 60 + m + mins;
+
+                const nh = String(Math.floor(total / 60)).padStart(2, '0');
+
+                const nm = String(total % 60).padStart(2, '0');
+
+                return `${nh}:${nm}`;
+
+            };
+
+
+
+            return ordered.map((m, i) => {
+
+                const num = i + 1;
+
+                if (num <= 18) {
+
+                    const slot = Math.floor(i / 3); // 0..5
+
+                    const court = (i % 3) + 1;
+
+                    const start = addMinutes('16:00', slot * 47);
+
+                    const end = addMinutes(start, 42);
+
+                    return { ...m, matchNo: num, day: 'DAY1', dateLabel: '05/01/2027', slot: `Ca ${slot + 1}`, court, time: `${start}–${end}` };
+
+                } else {
+
+                    const idx2 = num - 19; // 0..21
+
+                    if (idx2 < 21) {
+
+                        const slot = Math.floor(idx2 / 3); // 0..6
+
+                        const court = (idx2 % 3) + 1;
+
+                        const start = addMinutes('15:00', slot * 47);
+
+                        const end = addMinutes(start, 42);
+
+                        return { ...m, matchNo: num, day: 'DAY2', dateLabel: '07/01/2027', slot: `Ca ${slot + 7}`, court, time: `${start}–${end}` };
+
+                    } else {
+
+                        // Match #40 on Court 1: 20:59 - 21:41 (ends before 22:00 buffer)
+
+                        return { ...m, matchNo: num, day: 'DAY2', dateLabel: '07/01/2027', slot: 'Ca 14 (Chốt)', court: 1, time: '20:59–21:41' };
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+
+        function createDefaultKnockout() {
+
+            return {
+
+                'TK-01': { id: 'TK-01', round: 'Tứ kết', court: 'Sân 1', time: '15:00–15:42 (42p)', rule: 'Chạm 6, 40:40 bóng vàng', s1: '', s2: '', tb1: '', tb2: '' },
+
+                'TK-02': { id: 'TK-02', round: 'Tứ kết', court: 'Sân 2', time: '15:00–15:42 (42p)', rule: 'Chạm 6, 40:40 bóng vàng', s1: '', s2: '', tb1: '', tb2: '' },
+
+                'TK-03': { id: 'TK-03', round: 'Tứ kết', court: 'Sân 3', time: '15:00–15:42 (42p)', rule: 'Chạm 6, 40:40 bóng vàng', s1: '', s2: '', tb1: '', tb2: '' },
+
+                'TK-04': { id: 'TK-04', round: 'Tứ kết', court: 'Sân 1', time: '15:47–16:29 (42p)', rule: 'Chạm 6, 40:40 bóng vàng', s1: '', s2: '', tb1: '', tb2: '' },
+
+                'BK-01': { id: 'BK-01', round: 'Bán kết', court: 'Sân 1', time: '16:34–17:16 (42p)', rule: 'Chạm 6 • TB7 cách 2 max 10', s1: '', s2: '', tb1: '', tb2: '' },
+
+                'BK-02': { id: 'BK-02', round: 'Bán kết', court: 'Sân 2', time: '16:34–17:16 (42p)', rule: 'Chạm 6 • TB7 cách 2 max 10', s1: '', s2: '', tb1: '', tb2: '' },
+
+                'CK-01': { id: 'CK-01', round: 'Chung kết', court: 'Sân 1', time: '17:21–18:03 (42p)', rule: 'Chạm 6 • TB7 cách 2 max 10 • Gala >18:03', s1: '', s2: '', tb1: '', tb2: '' }
+
+            };
+
+        }
+
+
+
+        let tournamentState = {
+
+            pairs: JSON.parse(JSON.stringify(DEFAULT_PAIRS)),
+
+            rrMatches: generateRoundRobinSchedule(),
+
+            knockout: createDefaultKnockout()
+
+        };
+
+
+
+        function loadStateFromStorage() {
+
+            try {
+
+                const raw = localStorage.getItem(STORAGE_KEY);
+
+                if (!raw) return;
+
+                const parsed = JSON.parse(raw);
+
+                if (Array.isArray(parsed.pairs) && parsed.pairs.length === 20) {
+
+                    tournamentState.pairs = parsed.pairs;
+
+                }
+
+                if (Array.isArray(parsed.rrMatches) && parsed.rrMatches.length === 40) {
+
+                    const fresh = generateRoundRobinSchedule();
+
+                    tournamentState.rrMatches = fresh.map((fm, idx) => ({
+
+                        ...fm,
+
+                        s1: parsed.rrMatches[idx]?.s1 ?? '',
+
+                        s2: parsed.rrMatches[idx]?.s2 ?? ''
+
+                    }));
+
+                }
+
+                if (parsed.knockout && typeof parsed.knockout === 'object') {
+
+                    const defKo = createDefaultKnockout();
+
+                    Object.keys(defKo).forEach((k) => {
+
+                        if (parsed.knockout[k]) {
+
+                            defKo[k] = { ...defKo[k], ...parsed.knockout[k] };
+
+                        }
+
+                    });
+
+                    tournamentState.knockout = defKo;
+
+                }
+
+            } catch (err) {
+
+                console.warn('Không đọc được localStorage, dùng dữ liệu mặc định:', err);
+
+            }
+
+        }
+
+
+
+        function saveStateToStorage(notify = false) {
+
+            try {
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(tournamentState));
+
+                if (notify) showToast('Đã lưu dữ liệu giải vào localStorage');
+
+            } catch (err) {
+
+                console.error('Lỗi lưu localStorage:', err);
+
+                if (notify) showToast('Không thể lưu localStorage');
+
+            }
+
+        }
+
+
+
+        function resetDemoData() {
+
+            tournamentState = {
+
+                pairs: JSON.parse(JSON.stringify(DEFAULT_PAIRS)),
+
+                rrMatches: generateRoundRobinSchedule(),
+
+                knockout: createDefaultKnockout()
+
+            };
+
+            saveStateToStorage(false);
+
+            renderAllWorkbench();
+
+            showToast('Đã khôi phục dữ liệu mặc định (v9)');
+
+        }
+
+
+
+        function exportTournamentJSON() {
+
+            try {
+
+                const blob = new Blob([JSON.stringify(tournamentState, null, 2)], { type: 'application/json' });
+
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+
+                a.href = url;
+
+                a.download = 'giai-quan-vot-20-cap-v9-phuong-an-1.json';
+
+                document.body.appendChild(a);
+
+                a.click();
+
+                document.body.removeChild(a);
+
+                URL.revokeObjectURL(url);
+
+                showToast('Đã xuất file JSON dữ liệu giải');
+
+            } catch (err) {
+
+                console.error('Lỗi xuất JSON:', err);
+
+                showToast('Lỗi khi xuất file JSON');
+
+            }
+
+        }
+
+
+
+        function importTournamentJSON(event) {
+
+            const file = event.target.files && event.target.files[0];
+
+            if (!file) return;
+
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+
+                try {
+
+                    const data = JSON.parse(e.target.result);
+
+                    if (!Array.isArray(data.pairs) || data.pairs.length !== 20 || !Array.isArray(data.rrMatches) || data.rrMatches.length !== 40) {
+
+                        showToast('File JSON không đúng cấu trúc 20 cặp / 40 trận');
+
+                        return;
+
+                    }
+
+                    tournamentState.pairs = data.pairs;
+
+                    const freshRR = generateRoundRobinSchedule();
+
+                    tournamentState.rrMatches = freshRR.map((fm, idx) => ({
+
+                        ...fm,
+
+                        s1: data.rrMatches[idx]?.s1 ?? '',
+
+                        s2: data.rrMatches[idx]?.s2 ?? ''
+
+                    }));
+
+                    const defKo = createDefaultKnockout();
+
+                    if (data.knockout) {
+
+                        Object.keys(defKo).forEach((k) => {
+
+                            if (data.knockout[k]) defKo[k] = { ...defKo[k], ...data.knockout[k] };
+
+                        });
+
+                    }
+
+                    tournamentState.knockout = defKo;
+
+                    saveStateToStorage(false);
+
+                    renderAllWorkbench();
+
+                    showToast('Đã nhập dữ liệu JSON thành công');
+
+                } catch (err) {
+
+                    console.error('Lỗi đọc file JSON:', err);
+
+                    showToast('File JSON không hợp lệ');
+
+                }
+
+            };
+
+            reader.readAsText(file);
+
+            event.target.value = '';
+
+        }
+
+
+
+        function getPairName(code) {
+
+            const found = tournamentState.pairs.find(p => p.code === code);
+
+            return found ? found.name : code;
+
+        }
+
+
+
+        function computeGroupStandings() {
+
+            const groups = ['A', 'B', 'C', 'D'];
+
+            const result = {};
+
+
+
+            groups.forEach((grp) => {
+
+                const rows = tournamentState.pairs
+
+                    .filter(p => p.group === grp)
+
+                    .map(p => ({
+
+                        code: p.code,
+
+                        name: p.name,
+
+                        played: 0,
+
+                        won: 0,
+
+                        lost: 0,
+
+                        gf: 0,
+
+                        ga: 0,
+
+                        diff: 0,
+
+                        pts: 0
+
+                    }));
+
+
+
+                const map = Object.fromEntries(rows.map(r => [r.code, r]));
+
+                tournamentState.rrMatches
+
+                    .filter(m => m.group === grp)
+
+                    .forEach((m) => {
+
+                        const n1 = Number(m.s1);
+
+                        const n2 = Number(m.s2);
+
+                        if (m.s1 === '' || m.s2 === '' || Number.isNaN(n1) || Number.isNaN(n2)) return;
+
+                        const r1 = map[m.p1];
+
+                        const r2 = map[m.p2];
+
+                        if (!r1 || !r2) return;
+
+
+
+                        r1.played += 1;
+
+                        r2.played += 1;
+
+                        r1.gf += n1;
+
+                        r1.ga += n2;
+
+                        r2.gf += n2;
+
+                        r2.ga += n1;
+
+
+
+                        if (n1 > n2) {
+
+                            r1.won += 1;
+
+                            r2.lost += 1;
+
+                            r1.pts += 2;
+
+                        } else if (n2 > n1) {
+
+                            r2.won += 1;
+
+                            r1.lost += 1;
+
+                            r2.pts += 2;
+
+                        } else {
+
+                            r1.pts += 1;
+
+                            r2.pts += 1;
+
+                        }
+
+                    });
+
+
+
+                rows.forEach((r) => {
+
+                    r.diff = r.gf - r.ga;
+
+                });
+
+
+
+                rows.sort((a, b) => {
+
+                    if (b.pts !== a.pts) return b.pts - a.pts;
+
+                    if (b.diff !== a.diff) return b.diff - a.diff;
+
+                    if (b.gf !== a.gf) return b.gf - a.gf;
+
+                    return a.code.localeCompare(b.code);
+
+                });
+
+
+
+                result[grp] = rows;
+
+            });
+
+
+
+            return result;
+
+        }
+
+
+
+        function getKnockoutTeamsAndWinners(standings) {
+
+            const top1 = (g) => standings[g][0] || { code: `${g}1`, name: `Nhất Bảng ${g}` };
+
+            const top2 = (g) => standings[g][1] || { code: `${g}2`, name: `Nhì Bảng ${g}` };
+
+
+
+            const seeds = {
+
+                'TK-01': { t1: top1('A'), t2: top2('B') },
+
+                'TK-02': { t1: top1('B'), t2: top2('A') },
+
+                'TK-03': { t1: top1('C'), t2: top2('D') },
+
+                'TK-04': { t1: top1('D'), t2: top2('C') }
+
+            };
+
+
+
+            const pickWinner = (koMatch, t1, t2) => {
+
+                const s1 = Number(koMatch.s1);
+
+                const s2 = Number(koMatch.s2);
+
+                if (koMatch.s1 !== '' && koMatch.s2 !== '' && !Number.isNaN(s1) && !Number.isNaN(s2)) {
+
+                    if (s1 > s2) return t1;
+
+                    if (s2 > s1) return t2;
+
+                    // Tie-break tiebreaker if games equal (e.g. 6-6)
+
+                    const tb1 = Number(koMatch.tb1);
+
+                    const tb2 = Number(koMatch.tb2);
+
+                    if (koMatch.tb1 !== '' && koMatch.tb2 !== '' && !Number.isNaN(tb1) && !Number.isNaN(tb2)) {
+
+                        if (tb1 > tb2) return t1;
+
+                        if (tb2 > tb1) return t2;
+
+                    }
+
+                }
+
+                return { code: 'TBD', name: `Thắng ${koMatch.id}` };
+
+            };
+
+
+
+            const wTK1 = pickWinner(tournamentState.knockout['TK-01'], seeds['TK-01'].t1, seeds['TK-01'].t2);
+
+            const wTK2 = pickWinner(tournamentState.knockout['TK-02'], seeds['TK-02'].t1, seeds['TK-02'].t2);
+
+            const wTK3 = pickWinner(tournamentState.knockout['TK-03'], seeds['TK-03'].t1, seeds['TK-03'].t2);
+
+            const wTK4 = pickWinner(tournamentState.knockout['TK-04'], seeds['TK-04'].t1, seeds['TK-04'].t2);
+
+
+
+            const bkSeeds = {
+
+                'BK-01': { t1: wTK1, t2: wTK3 },
+
+                'BK-02': { t1: wTK2, t2: wTK4 }
+
+            };
+
+
+
+            const wBK1 = pickWinner(tournamentState.knockout['BK-01'], bkSeeds['BK-01'].t1, bkSeeds['BK-01'].t2);
+
+            const wBK2 = pickWinner(tournamentState.knockout['BK-02'], bkSeeds['BK-02'].t1, bkSeeds['BK-02'].t2);
+
+
+
+            const ckSeed = { t1: wBK1, t2: wBK2 };
+
+            const champion = pickWinner(tournamentState.knockout['CK-01'], ckSeed.t1, ckSeed.t2);
+
+
+
+            return { seeds, bkSeeds, ckSeed, champion };
+
+        }
+
+
+
+        // =========================================================
+
+        // 1. DIRECTORY TREE DATA MODEL (v9 - PHƯƠNG ÁN 1)
+
+        // =========================================================
+
+        function buildTournamentDirectoryTree() {
+
+            return {
+
+                id: 'root',
+
+                kind: 'folder',
+
+                accent: 'amber',
+
+                title: 'GIẢI_QUAN_VOT_DOI_20_CAP_PHUONG_AN_1/',
+
+                badge: 'v9 • 47 Trận • 3 Sân',
+
+                meta: '05/01/2027 • 07/01/2027 • 09/01/2027',
+
+                detail: '20 cặp chia 4 bảng A, B, C, D (5 cặp/bảng), đấu trên 3 sân. Mỗi trận 42 phút (> 40p), nghỉ 5 phút giữa ca/lượt. Ngày 3 khai cuộc 15:00, kết thúc Chung kết 18:03, Tiệc Gala sau 18:03.',
+
+                expanded: true,
+
+                children: [
+
+                    {
+
+                        id: 'rules',
+
+                        kind: 'folder',
+
+                        accent: 'emerald',
+
+                        title: '00_THE_THUC_VA_QUY_DINH/',
+
+                        badge: '42p + Nghỉ 5p',
+
+                        meta: 'Thể thức & Nhịp độ',
+
+                        detail: 'Vòng bảng & Tứ kết: chạm 6 game, 40:40 bóng vàng. Bán kết & Chung kết: chạm 6 game, 40:40 bóng vàng + tie-break chạm 7 cách 2 tối đa 10 điểm. Mỗi trận 42p, nghỉ 5p.',
+
+                        expanded: true,
+
+                        children: [
+
+                            {
+
+                                id: 'rule-format',
+
+                                kind: 'file',
+
+                                accent: 'emerald',
+
+                                title: 'The_thuc: Bảng & TK chạm 6 (40:40 bóng vàng) | BK & CK có TB7 cách 2 max 10',
+
+                                badge: 'Thể thức',
+
+                                meta: '1 set chạm 6',
+
+                                detail: 'Vòng bảng (40 trận) & Tứ kết (4 trận): 1 set chạm 6, 40:40 bóng vàng. Bán kết (2 trận) & Chung kết (1 trận): 1 set chạm 6, 40:40 bóng vàng, có tie-break chạm 7 cách 2 tối đa 10 điểm.'
+
+                            },
+
+                            {
+
+                                id: 'rule-pace',
+
+                                kind: 'file',
+
+                                accent: 'amber',
+
+                                title: 'Thoi_gian_va_nghi: Mỗi trận 42 phút (> 40p) • Nghỉ 5 phút giữa lượt/ca',
+
+                                badge: '42p / Nghỉ 5p',
+
+                                meta: 'Bước ca 47p',
+
+                                detail: 'Mỗi trận đấu 42 phút (> 40 phút), nghỉ 5 phút giữa các lượt/ca (nằm trong quy tắc nghỉ 5–7 phút).'
+
+                            },
+
+                            {
+
+                                id: 'rule-quota',
+
+                                kind: 'file',
+
+                                accent: 'sky',
+
+                                title: 'Quy_gio_3_ngay: Ngày 1 & 2 tới 22:00 • Ngày 3 xong 18:03 -> Tiệc Gala sau 18:03',
+
+                                badge: '3 Ngày',
+
+                                meta: 'Gala sau 18:03',
+
+                                detail: 'Ngày 1 (05/01): 16:00–20:47 (quỹ tới 22:00). Ngày 2 (07/01): 15:00–21:41 (quỹ tới 22:00). Ngày 3 (09/01): 15:00–18:03, sau 18:03 là Tiệc Gala.'
+
+                            }
+
+                        ]
+
+                    },
+
+                    {
+
+                        id: 'groups-and-days',
+
+                        kind: 'folder',
+
+                        accent: 'emerald',
+
+                        title: '01_BANG_DAU_VA_LICH_VONG_BANG_2_NGAY/',
+
+                        badge: '40 Trận Bảng',
+
+                        meta: '05/01 & 07/01/2027',
+
+                        detail: '4 bảng A, B, C, D (mỗi bảng 5 cặp = 10 trận/bảng, tổng 40 trận). Lấy Nhất & Nhì mỗi bảng (8 cặp) vào Tứ kết.',
+
+                        expanded: true,
+
+                        children: [
+
+                            {
+
+                                id: 'grp-abcd',
+
+                                kind: 'folder',
+
+                                accent: 'emerald',
+
+                                title: 'Bang_A_B_C_D_20_Cap_Doi/',
+
+                                badge: '20 Cặp • Top 2',
+
+                                meta: '5 Cặp / Bảng',
+
+                                detail: 'Mỗi bảng đấu vòng tròn 1 lượt, lấy Nhất bảng & Nhì bảng vào Tứ kết.',
+
+                                expanded: false,
+
+                                children: ['A', 'B', 'C', 'D'].map((g) => ({
+
+                                    id: `grp-${g.toLowerCase()}`,
+
+                                    kind: 'file',
+
+                                    accent: 'emerald',
+
+                                    title: `Bang_${g} (${g}1..${g}5) -> Lấy Nhất ${g} & Nhì ${g} vào Tứ kết`,
+
+                                    badge: `Bảng ${g}`,
+
+                                    meta: '10 Trận',
+
+                                    detail: `Bảng ${g} gồm 5 cặp ${g}1..${g}5. Top 2 giành vé vào Tứ kết ngày 09/01/2027.`
+
+                                }))
+
+                            },
+
+                            {
+
+                                id: 'day-1',
+
+                                kind: 'folder',
+
+                                accent: 'emerald',
+
+                                title: 'Ngay_1_05_01_2027 (16:00 - 20:47 | 18 trận | Quỹ tới 22:00)',
+
+                                badge: '18 Trận',
+
+                                meta: '6 Ca × 3 Sân',
+
+                                detail: 'Khai cuộc 16:00, kết thúc 20:47 trên 3 sân (mỗi trận 42p, nghỉ 5p giữa ca). Quỹ thời gian dự phòng tới 22:00.',
+
+                                expanded: false,
+
+                                children: [
+
+                                    { id: 'd1-s1', kind: 'file', accent: 'emerald', title: 'Ca_01 (16:00 - 16:42 | 42p): 3 trận Sân 1, 2, 3 -> Nghỉ 5p (16:42 - 16:47)', badge: 'Ca 1', meta: 'Sân 1–3', detail: '3 trận đầu tiên trên 3 sân, nghỉ 5 phút trước Ca 2.' },
+
+                                    { id: 'd1-s2', kind: 'file', accent: 'emerald', title: 'Ca_02_den_Ca_05 (16:47 - 19:50): 4 ca × 3 sân = 12 trận (42p + 5p nghỉ/ca)', badge: 'Ca 2–5', meta: '12 Trận', detail: '12 trận qua 4 ca trên 3 sân, mỗi trận 42 phút, nghỉ 5 phút giữa ca.' },
+
+                                    { id: 'd1-s6', kind: 'file', accent: 'emerald', title: 'Ca_06 (20:05 - 20:47 | 42p): 3 trận chốt Ngày 1 -> Chốt 20:47 (Quỹ tới 22:00)', badge: 'Ca 6', meta: 'Chốt 20:47', detail: '3 trận cuối Ngày 1 (tổng 18 trận), kết thúc lúc 20:47, nằm gọn trong quỹ tới 22:00.' }
+
+                                ]
+
+                            },
+
+                            {
+
+                                id: 'day-2',
+
+                                kind: 'folder',
+
+                                accent: 'sky',
+
+                                title: 'Ngay_2_07_01_2027 (15:00 - 21:41 | 22 trận | Quỹ tới 22:00)',
+
+                                badge: '22 Trận',
+
+                                meta: 'Chốt 21:41',
+
+                                detail: 'Khai cuộc 15:00, gồm 7 ca × 3 sân (21 trận, 15:00–20:54) và trận #40 trên Sân 1 (20:59–21:41), nghỉ 5p giữa lượt, trước mốc 22:00.',
+
+                                expanded: false,
+
+                                children: [
+
+                                    { id: 'd2-s1', kind: 'file', accent: 'sky', title: 'Ca_07_den_Ca_13 (15:00 - 20:54): 7 ca × 3 sân = 21 trận (42p + 5p nghỉ)', badge: '21 Trận', meta: '15:00–20:54', detail: '21 trận vòng bảng trên 3 sân, mỗi trận 42 phút và nghỉ 5 phút giữa các ca.' },
+
+                                    { id: 'd2-s2', kind: 'file', accent: 'sky', title: 'Tran_40_San_1 (20:59 - 21:41 | 42p): Chốt 40/40 trận bảng (Quỹ tới 22:00)', badge: 'Trận #40', meta: 'Xong 21:41', detail: 'Trận cuối vòng bảng kết thúc lúc 21:41, đảm bảo quỹ thời gian tới 22:00.' }
+
+                                ]
+
+                            }
+
+                        ]
+
+                    },
+
+                    {
+
+                        id: 'day-3-ko',
+
+                        kind: 'folder',
+
+                        accent: 'rose',
+
+                        title: '02_NGAY_3_09_01_2027_KNOCKOUT_PHUONG_AN_1/',
+
+                        badge: '15:00 -> 18:03',
+
+                        meta: '42p/Trận • Nghỉ 5p',
+
+                        detail: 'Phương án 1: Khai cuộc 15:00, mỗi trận 42 phút (> 40p), nghỉ 5 phút giữa lượt. Tứ kết chạm 6 bóng vàng; Bán kết & Chung kết có TB7 cách 2 max 10. Xong CK lúc 18:03 -> Tiệc Gala sau 18:03.',
+
+                        expanded: true,
+
+                        children: [
+
+                            {
+
+                                id: 'ko-tk13',
+
+                                kind: 'folder',
+
+                                accent: 'sky',
+
+                                title: 'Luot_1_Tu_ket_1_den_3 (15:00 - 15:42 | 42p | Chạm 6 bóng vàng 40:40)',
+
+                                badge: '15:00–15:42',
+
+                                meta: 'Sân 1, 2, 3',
+
+                                detail: '3 trận Tứ kết đầu tiên trên 3 sân trong 42 phút, chạm 6 game, 40:40 bóng vàng.',
+
+                                expanded: true,
+
+                                children: [
+
+                                    { id: 'tk-01', kind: 'file', accent: 'sky', title: 'TK-01 (Sân 1 • 15:00–15:42 • 42p): Nhất A vs Nhì B [Chạm 6, 40:40 bóng vàng]', badge: 'Sân 1', meta: '42p', detail: 'Tứ kết 1 trên Sân 1, 15:00–15:42, 42 phút, chạm 6 game, 40:40 bóng vàng.' },
+
+                                    { id: 'tk-02', kind: 'file', accent: 'sky', title: 'TK-02 (Sân 2 • 15:00–15:42 • 42p): Nhất B vs Nhì A [Chạm 6, 40:40 bóng vàng]', badge: 'Sân 2', meta: '42p', detail: 'Tứ kết 2 trên Sân 2, 15:00–15:42, 42 phút, chạm 6 game, 40:40 bóng vàng.' },
+
+                                    { id: 'tk-03', kind: 'file', accent: 'sky', title: 'TK-03 (Sân 3 • 15:00–15:42 • 42p): Nhất C vs Nhì D [Chạm 6, 40:40 bóng vàng]', badge: 'Sân 3', meta: '42p', detail: 'Tứ kết 3 trên Sân 3, 15:00–15:42, 42 phút, chạm 6 game, 40:40 bóng vàng.' }
+
+                                ]
+
+                            },
+
+                            {
+
+                                id: 'ko-rest-1',
+
+                                kind: 'file',
+
+                                accent: 'amber',
+
+                                title: 'Nghi_giua_luot_1 (15:42 - 15:47): Nghỉ 5 phút',
+
+                                badge: 'Nghỉ 5p',
+
+                                meta: '15:42–15:47',
+
+                                detail: 'Nghỉ 5 phút giữa lượt Tứ kết 1–3 và Tứ kết 4.'
+
+                            },
+
+                            {
+
+                                id: 'ko-tk4',
+
+                                kind: 'folder',
+
+                                accent: 'sky',
+
+                                title: 'Luot_2_Tu_ket_4 (15:47 - 16:29 | 42p | Sân 1 | Chạm 6 bóng vàng 40:40)',
+
+                                badge: '15:47–16:29',
+
+                                meta: 'Sân 1 • 42p',
+
+                                detail: 'Tứ kết 4 trên Sân 1 trong 42 phút, chạm 6 game, 40:40 bóng vàng.',
+
+                                expanded: true,
+
+                                children: [
+
+                                    { id: 'tk-04', kind: 'file', accent: 'sky', title: 'TK-04 (Sân 1 • 15:47–16:29 • 42p): Nhất D vs Nhì C [Chạm 6, 40:40 bóng vàng]', badge: 'Sân 1', meta: '42p', detail: 'Tứ kết 4 trên Sân 1, 15:47–16:29, 42 phút, chạm 6 game, 40:40 bóng vàng.' }
+
+                                ]
+
+                            },
+
+                            {
+
+                                id: 'ko-rest-2',
+
+                                kind: 'file',
+
+                                accent: 'amber',
+
+                                title: 'Nghi_giua_luot_2 (16:29 - 16:34): Nghỉ 5 phút',
+
+                                badge: 'Nghỉ 5p',
+
+                                meta: '16:29–16:34',
+
+                                detail: 'Nghỉ 5 phút trước vòng Bán kết.'
+
+                            },
+
+                            {
+
+                                id: 'ko-bk',
+
+                                kind: 'folder',
+
+                                accent: 'purple',
+
+                                title: 'Luot_3_Ban_ket (16:34 - 17:16 | 42p | TB chạm 7 cách 2 max 10)',
+
+                                badge: '16:34–17:16',
+
+                                meta: 'Sân 1 & 2 • TB7',
+
+                                detail: '2 trận Bán kết 42 phút/trận, 40:40 bóng vàng, có tie-break chạm 7 cách 2 tối đa 10 điểm.',
+
+                                expanded: true,
+
+                                children: [
+
+                                    { id: 'bk-01', kind: 'file', accent: 'purple', title: 'BK-01 (Sân 1 • 16:34–17:16 • 42p): Thắng TK-01 vs Thắng TK-03 [TB7 cách 2 max 10]', badge: 'Sân 1', meta: '42p • TB7', detail: 'Bán kết 1 trên Sân 1, 16:34–17:16, 42 phút, có tie-break chạm 7 cách 2 tối đa 10 điểm.' },
+
+                                    { id: 'bk-02', kind: 'file', accent: 'purple', title: 'BK-02 (Sân 2 • 16:34–17:16 • 42p): Thắng TK-02 vs Thắng TK-04 [TB7 cách 2 max 10]', badge: 'Sân 2', meta: '42p • TB7', detail: 'Bán kết 2 trên Sân 2, 16:34–17:16, 42 phút, có tie-break chạm 7 cách 2 tối đa 10 điểm.' }
+
+                                ]
+
+                            },
+
+                            {
+
+                                id: 'ko-rest-3',
+
+                                kind: 'file',
+
+                                accent: 'amber',
+
+                                title: 'Nghi_giua_luot_3 (17:16 - 17:21): Nghỉ 5 phút',
+
+                                badge: 'Nghỉ 5p',
+
+                                meta: '17:16–17:21',
+
+                                detail: 'Nghỉ 5 phút chuẩn bị trận Chung kết.'
+
+                            },
+
+                            {
+
+                                id: 'ko-ck',
+
+                                kind: 'folder',
+
+                                accent: 'rose',
+
+                                title: 'Luot_4_Chung_ket (17:21 - 18:03 | 42p | Sân 1 | TB chạm 7 cách 2 max 10)',
+
+                                badge: '17:21–18:03',
+
+                                meta: 'Xong 18:03',
+
+                                detail: 'Chung kết CK-01 trên Sân 1 (17:21–18:03, 42 phút), có tie-break chạm 7 cách 2 tối đa 10 điểm.',
+
+                                expanded: true,
+
+                                children: [
+
+                                    { id: 'ck-01', kind: 'file', accent: 'rose', title: 'CK-01 (Sân 1 • 17:21–18:03 • 42p): Thắng BK-01 vs Thắng BK-02 -> Xong 18:03', badge: 'CK-01', meta: 'Xong 18:03', detail: 'Chung kết kết thúc lúc 18:03 (42 phút), có tie-break chạm 7 cách 2 tối đa 10 điểm.' }
+
+                                ]
+
+                            },
+
+                            {
+
+                                id: 'gala-dinner',
+
+                                kind: 'file',
+
+                                accent: 'rose',
+
+                                title: 'TIỆC_GALA_VA_TRAO_GIAI (Sau 18:03 | Dự kiến 18:15)',
+
+                                badge: 'Sau 18:03',
+
+                                meta: 'Tiệc Gala',
+
+                                detail: 'Khai mạc Tiệc Gala & trao giải sau khi Chung kết kết thúc lúc 18:03 (dự kiến 18:15).'
+
+                            }
+
+                        ]
+
+                    }
+
+                ]
+
+            };
+
+        }
+
+
+
+        // =========================================================
+
+        // 2. CANVAS STATE, PAN/ZOOM & LAYOUT ENGINE
+
+        // =========================================================
+
+        const canvas = document.getElementById('tree-canvas');
+
+        const ctx = canvas.getContext('2d');
+
+        const wrapper = document.getElementById('canvas-wrapper');
+
+        const tooltip = document.getElementById('node-tooltip');
+
+
+
+        let rootTree = buildTournamentDirectoryTree();
+
+        let focusMode = 'ALL'; // 'ALL' | 'DAY1' | 'DAY2' | 'KNOCKOUT' | 'RULES'
+
+        let scale = 1.0;
+
+        let panX = 36;
+
+        let panY = 32;
+
+        let isDragging = false;
+
+        let dragStartX = 0;
+
+        let dragStartY = 0;
+
+        let dragMoved = false;
+
+        let hoveredNode = null;
+
+        let visibleRows = [];
+
+
+
+        const ACCENT_PALETTE = {
+
+            amber:   { border: '#f59e0b', badgeBg: 'rgba(245, 158, 11, 0.18)', badgeText: '#fcd34d', icon: '#fbbf24', cardBg: '#111c33' },
+
+            emerald: { border: '#10b981', badgeBg: 'rgba(16, 185, 129, 0.18)', badgeText: '#6ee7b7', icon: '#34d399', cardBg: '#0f2224' },
+
+            sky:     { border: '#0ea5e9', badgeBg: 'rgba(14, 165, 233, 0.18)', badgeText: '#7dd3fc', icon: '#38bdf8', cardBg: '#0f1e30' },
+
+            purple:  { border: '#a855f7', badgeBg: 'rgba(168, 85, 247, 0.20)', badgeText: '#d8b4fe', icon: '#c084fc', cardBg: '#1c1433' },
+
+            rose:    { border: '#f43f5e', badgeBg: 'rgba(244, 63, 94, 0.22)', badgeText: '#fda4af', icon: '#fb7185', cardBg: '#29111c' }
+
+        };
+
+
+
+        function getActiveRoot() {
+
+            const groupsNode = rootTree.children.find(c => c.id === 'groups-and-days');
+
+            if (focusMode === 'DAY1') {
+
+                return groupsNode?.children.find(c => c.id === 'day-1') || rootTree;
+
+            }
+
+            if (focusMode === 'DAY2') {
+
+                return groupsNode?.children.find(c => c.id === 'day-2') || rootTree;
+
+            }
+
+            if (focusMode === 'KNOCKOUT') {
+
+                return rootTree.children.find(c => c.id === 'day-3-ko') || rootTree;
+
+            }
+
+            if (focusMode === 'RULES') {
+
+                return rootTree.children.find(c => c.id === 'rules') || rootTree;
+
+            }
+
+            return rootTree;
+
+        }
+
+
+
+        function flattenDirectoryRows(node, depth = 0, parentRow = null, siblingIndex = 0, siblingCount = 1, rows = []) {
+
+            const rowHeight = 46;
+
+            const indentStep = 34;
+
+            const y = rows.length * rowHeight;
+
+            const x = depth * indentStep;
+
+
+
+            const rowObj = {
+
+                node,
+
+                depth,
+
+                x,
+
+                y,
+
+                width: Math.max(460, Math.min(860, node.title.length * 7.6 + 190)),
+
+                height: 36,
+
+                parentRow,
+
+                isLastSibling: siblingIndex === siblingCount - 1
+
+            };
+
+            rows.push(rowObj);
+
+
+
+            const hasChildren = node.kind === 'folder' && Array.isArray(node.children) && node.children.length > 0;
+
+            if (hasChildren && node.expanded) {
+
+                node.children.forEach((child, idx) => {
+
+                    flattenDirectoryRows(child, depth + 1, rowObj, idx, node.children.length, rows);
+
+                });
+
+            }
+
+            return rows;
+
+        }
+
+
+
+        // =========================================================
+
+        // 3. CANVAS RENDERING (RETINA DPI, TREE CONNECTORS, CARDS)
+
+        // =========================================================
+
+        function resizeCanvas() {
+
+            const dpr = window.devicePixelRatio || 1;
+
+            const rect = wrapper.getBoundingClientRect();
+
+            canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+
+            canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            drawTreeCanvas();
+
+        }
+
+
+
+        function roundRectPath(c, x, y, w, h, r) {
+
+            const radius = Math.min(r, w / 2, h / 2);
+
+            c.beginPath();
+
+            c.moveTo(x + radius, y);
+
+            c.arcTo(x + w, y, x + w, y + h, radius);
+
+            c.arcTo(x + w, y + h, x, y + h, radius);
+
+            c.arcTo(x, y + h, x, y, radius);
+
+            c.arcTo(x, y, x + w, y, radius);
+
+            c.closePath();
+
+        }
+
+
+
+        function drawTreeCanvas() {
+
+            const rect = wrapper.getBoundingClientRect();
+
+            const w = rect.width;
+
+            const h = rect.height;
+
+
+
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = '#0b1120';
+
+            ctx.fillRect(0, 0, w, h);
+
+
+
+            // Subtle dot grid
+
+            ctx.save();
+
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
+
+            const gridSize = 24 * scale;
+
+            const offsetX = ((panX % gridSize) + gridSize) % gridSize;
+
+            const offsetY = ((panY % gridSize) + gridSize) % gridSize;
+
+            for (let gx = offsetX; gx < w; gx += gridSize) {
+
+                for (let gy = offsetY; gy < h; gy += gridSize) {
+
+                    ctx.fillRect(gx, gy, 1.5, 1.5);
+
+                }
+
+            }
+
+            ctx.restore();
+
+
+
+            const activeRoot = getActiveRoot();
+
+            visibleRows = flattenDirectoryRows(activeRoot);
+
+
+
+            ctx.save();
+
+            ctx.translate(panX, panY);
+
+            ctx.scale(scale, scale);
+
+
+
+            // Orthogonal connector lines
+
+            ctx.lineWidth = 1.6;
+
+            for (let i = 0; i < visibleRows.length; i++) {
+
+                const r = visibleRows[i];
+
+                if (!r.parentRow) continue;
+
+
+
+                const parentCenterX = r.parentRow.x + 14;
+
+                const childMidY = r.y + r.height / 2;
+
+                const childElbowX = r.x - 10;
+
+
+
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+
+                ctx.beginPath();
+
+                ctx.moveTo(parentCenterX, r.parentRow.y + r.parentRow.height);
+
+                ctx.lineTo(parentCenterX, childMidY);
+
+                ctx.lineTo(childElbowX, childMidY);
+
+                ctx.stroke();
+
+            }
+
+
+
+            // Directory/file node rows
+
+            for (let i = 0; i < visibleRows.length; i++) {
+
+                const r = visibleRows[i];
+
+                const { node, x, y, width, height } = r;
+
+                const palette = ACCENT_PALETTE[node.accent] || ACCENT_PALETTE.emerald;
+
+                const isHovered = hoveredNode && hoveredNode.node.id === node.id;
+
+                const isFolder = node.kind === 'folder';
+
+
+
+                ctx.save();
+
+                roundRectPath(ctx, x, y, width, height, 10);
+
+                ctx.fillStyle = isHovered ? '#1e293b' : palette.cardBg;
+
+                ctx.fill();
+
+
+
+                ctx.lineWidth = isHovered ? 2.2 : 1.3;
+
+                ctx.strokeStyle = isHovered ? '#f8fafc' : palette.border;
+
+                ctx.stroke();
+
+
+
+                const midY = y + height / 2;
+
+                ctx.fillStyle = palette.icon;
+
+                ctx.font = '800 12px Inter, sans-serif';
+
+                ctx.textBaseline = 'middle';
+
+                if (isFolder) {
+
+                    const symbol = node.expanded ? '▾' : '▸';
+
+                    ctx.fillText(`${symbol} 📁`, x + 9, midY + 0.5);
+
+                } else {
+
+                    ctx.fillText('├─ 📄', x + 9, midY + 0.5);
+
+                }
+
+
+
+                const textStartX = isFolder ? x + 44 : x + 46;
+
+                ctx.fillStyle = '#f8fafc';
+
+                ctx.font = isFolder ? '800 12.5px Inter, sans-serif' : '600 12px Inter, sans-serif';
+
+                ctx.textBaseline = 'middle';
+
+                ctx.fillText(node.title, textStartX, midY + 0.5);
+
+
+
+                if (node.badge) {
+
+                    ctx.font = '800 10.5px Inter, sans-serif';
+
+                    const badgeWidth = ctx.measureText(node.badge).width + 16;
+
+                    const badgeX = x + width - badgeWidth - 8;
+
+                    roundRectPath(ctx, badgeX, y + 7, badgeWidth, height - 14, 6);
+
+                    ctx.fillStyle = palette.badgeBg;
+
+                    ctx.fill();
+
+
+
+                    ctx.fillStyle = palette.badgeText;
+
+                    ctx.textAlign = 'center';
+
+                    ctx.fillText(node.badge, badgeX + badgeWidth / 2, midY + 0.5);
+
+                    ctx.textAlign = 'left';
+
+                }
+
+
+
+                ctx.restore();
+
+            }
+
+
+
+            ctx.restore();
+
+        }
+
+
+
+        // =========================================================
+
+        // 4. INTERACTION: HIT-TEST, CLICK TOGGLE, PAN & ZOOM
+
+        // =========================================================
+
+        function screenToWorld(clientX, clientY) {
+
+            const rect = canvas.getBoundingClientRect();
+
+            const sx = clientX - rect.left;
+
+            const sy = clientY - rect.top;
+
+            return {
+
+                wx: (sx - panX) / scale,
+
+                wy: (sy - panY) / scale,
+
+                sx,
+
+                sy
+
+            };
+
+        }
+
+
+
+        function hitTestRow(wx, wy) {
+
+            for (let i = visibleRows.length - 1; i >= 0; i--) {
+
+                const r = visibleRows[i];
+
+                if (wx >= r.x && wx <= r.x + r.width && wy >= r.y && wy <= r.y + r.height) {
+
+                    return r;
+
+                }
+
+            }
+
+            return null;
+
+        }
+
+
+
+        function updateTooltip(row, sx, sy) {
+
+            if (!row) {
+
+                tooltip.classList.add('hidden');
+
+                return;
+
+            }
+
+            const { node } = row;
+
+            document.getElementById('tip-title').textContent = node.title;
+
+            document.getElementById('tip-meta').textContent = `${node.badge || ''} ${node.meta ? '• ' + node.meta : ''}`;
+
+            document.getElementById('tip-detail').textContent = node.detail || '';
+
+
+
+            const rect = wrapper.getBoundingClientRect();
+
+            const left = Math.min(rect.width - 330, Math.max(12, sx + 14));
+
+            const top = Math.min(rect.height - 130, Math.max(12, sy + 14));
+
+            tooltip.style.left = `${left}px`;
+
+            tooltip.style.top = `${top}px`;
+
+            tooltip.classList.remove('hidden');
+
+        }
+
+
+
+        canvas.addEventListener('mousedown', (e) => {
+
+            isDragging = true;
+
+            dragMoved = false;
+
+            dragStartX = e.clientX - panX;
+
+            dragStartY = e.clientY - panY;
+
+            canvas.style.cursor = 'grabbing';
+
+        });
+
+
+
+        window.addEventListener('mousemove', (e) => {
+
+            if (isDragging) {
+
+                const nextX = e.clientX - dragStartX;
+
+                const nextY = e.clientY - dragStartY;
+
+                if (Math.abs(nextX - panX) > 3 || Math.abs(nextY - panY) > 3) {
+
+                    dragMoved = true;
+
+                }
+
+                panX = nextX;
+
+                panY = nextY;
+
+                drawTreeCanvas();
+
+                return;
+
+            }
+
+
+
+            const { wx, wy, sx, sy } = screenToWorld(e.clientX, e.clientY);
+
+            const hit = hitTestRow(wx, wy);
+
+            hoveredNode = hit;
+
+            canvas.style.cursor = hit ? 'pointer' : 'grab';
+
+            updateTooltip(hit, sx, sy);
+
+            drawTreeCanvas();
+
+        });
+
+
+
+        window.addEventListener('mouseup', () => {
+
+            isDragging = false;
+
+            canvas.style.cursor = hoveredNode ? 'pointer' : 'grab';
+
+        });
+
+
+
+        canvas.addEventListener('click', (e) => {
+
+            if (dragMoved) return;
+
+            const { wx, wy } = screenToWorld(e.clientX, e.clientY);
+
+            const hit = hitTestRow(wx, wy);
+
+            if (hit && hit.node.kind === 'folder' && Array.isArray(hit.node.children)) {
+
+                hit.node.expanded = !hit.node.expanded;
+
+                drawTreeCanvas();
+
+            }
+
+        });
+
+
+
+        canvas.addEventListener('wheel', (e) => {
+
+            e.preventDefault();
+
+            const delta = e.deltaY < 0 ? 0.08 : -0.08;
+
+            adjustZoom(delta, e.clientX, e.clientY);
+
+        }, { passive: false });
+
+
+
+        let lastTouchX = 0;
+
+        let lastTouchY = 0;
+
+        let touchMoved = false;
+
+
+
+        canvas.addEventListener('touchstart', (e) => {
+
+            if (e.touches.length === 1) {
+
+                lastTouchX = e.touches[0].clientX;
+
+                lastTouchY = e.touches[0].clientY;
+
+                touchMoved = false;
+
+            }
+
+        }, { passive: true });
+
+
+
+        canvas.addEventListener('touchmove', (e) => {
+
+            if (e.touches.length === 1) {
+
+                const dx = e.touches[0].clientX - lastTouchX;
+
+                const dy = e.touches[0].clientY - lastTouchY;
+
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) touchMoved = true;
+
+                panX += dx;
+
+                panY += dy;
+
+                lastTouchX = e.touches[0].clientX;
+
+                lastTouchY = e.touches[0].clientY;
+
+                drawTreeCanvas();
+
+            }
+
+        }, { passive: true });
+
+
+
+        canvas.addEventListener('touchend', (e) => {
+
+            if (!touchMoved && e.changedTouches.length === 1) {
+
+                const t = e.changedTouches[0];
+
+                const { wx, wy } = screenToWorld(t.clientX, t.clientY);
+
+                const hit = hitTestRow(wx, wy);
+
+                if (hit && hit.node.kind === 'folder' && Array.isArray(hit.node.children)) {
+
+                    hit.node.expanded = !hit.node.expanded;
+
+                    drawTreeCanvas();
+
+                }
+
+            }
+
+        });
+
+
+
+        // =========================================================
+
+        // 5. TOOLBAR ACTIONS (FILTER, EXPAND/COLLAPSE, ZOOM, PNG)
+
+        // =========================================================
+
+        function setFocusMode(mode) {
+
+            focusMode = mode;
+
+            ['ALL', 'DAY1', 'DAY2', 'KNOCKOUT', 'RULES'].forEach((m) => {
+
+                const btn = document.getElementById(`btn-focus-${m}`);
+
+                if (!btn) return;
+
+                const active = m === mode;
+
+                btn.className = `focus-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+
+                    active ? 'bg-amber-400 text-slate-950 shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'
+
+                }`;
+
+            });
+
+            const activeRoot = getActiveRoot();
+
+            if (activeRoot && activeRoot.kind === 'folder') {
+
+                activeRoot.expanded = true;
+
+                if (Array.isArray(activeRoot.children)) {
+
+                    activeRoot.children.forEach((ch) => {
+
+                        if (ch.kind === 'folder') ch.expanded = true;
+
+                    });
+
+                }
+
+            }
+
+            resetCanvasView();
+
+        }
+
+
+
+        function setNodeExpandedRecursive(node, val) {
+
+            if (node.kind === 'folder') {
+
+                node.expanded = val;
+
+            }
+
+            if (Array.isArray(node.children)) {
+
+                node.children.forEach((ch) => setNodeExpandedRecursive(ch, val));
+
+            }
+
+        }
+
+
+
+        function expandAllNodes() {
+
+            setNodeExpandedRecursive(rootTree, true);
+
+            drawTreeCanvas();
+
+            showToast('Đã mở toàn bộ thư mục trên cây');
+
+        }
+
+
+
+        function collapseToTopLevel() {
+
+            setNodeExpandedRecursive(rootTree, false);
+
+            rootTree.expanded = true;
+
+            const activeRoot = getActiveRoot();
+
+            activeRoot.expanded = true;
+
+            if (Array.isArray(activeRoot.children)) {
+
+                activeRoot.children.forEach((ch) => {
+
+                    if (ch.kind === 'folder') ch.expanded = false;
+
+                });
+
+            }
+
+            drawTreeCanvas();
+
+            showToast('Đã thu gọn các thư mục con');
+
+        }
+
+
+
+        function adjustZoom(delta, clientX, clientY) {
+
+            const prevScale = scale;
+
+            scale = Math.min(1.8, Math.max(0.55, Number((scale + delta).toFixed(2))));
+
+
+
+            if (clientX !== undefined && clientY !== undefined) {
+
+                const rect = canvas.getBoundingClientRect();
+
+                const sx = clientX - rect.left;
+
+                const sy = clientY - rect.top;
+
+                panX = sx - ((sx - panX) / prevScale) * scale;
+
+                panY = sy - ((sy - panY) / prevScale) * scale;
+
+            }
+
+
+
+            document.getElementById('zoom-readout').textContent = `${Math.round(scale * 100)}%`;
+
+            drawTreeCanvas();
+
+        }
+
+
+
+        function resetCanvasView() {
+
+            scale = 1.0;
+
+            panX = 32;
+
+            panY = 28;
+
+            document.getElementById('zoom-readout').textContent = '100%';
+
+            drawTreeCanvas();
+
+        }
+
+
+
+        function downloadCanvasPNG() {
+
+            try {
+
+                const activeRoot = getActiveRoot();
+
+                const rows = flattenDirectoryRows(activeRoot);
+
+                const maxRight = rows.reduce((acc, r) => Math.max(acc, r.x + r.width), 700);
+
+                const totalHeight = rows.length * 46 + 80;
+
+                const exportWidth = maxRight + 80;
+
+
+
+                const offCanvas = document.createElement('canvas');
+
+                const exportScale = 1.5;
+
+                offCanvas.width = Math.floor(exportWidth * exportScale);
+
+                offCanvas.height = Math.floor(totalHeight * exportScale);
+
+                const octx = offCanvas.getContext('2d');
+
+                octx.scale(exportScale, exportScale);
+
+
+
+                octx.fillStyle = '#0b1120';
+
+                octx.fillRect(0, 0, exportWidth, totalHeight);
+
+
+
+                octx.translate(36, 32);
+
+                octx.lineWidth = 1.6;
+
+
+
+                for (let i = 0; i < rows.length; i++) {
+
+                    const r = rows[i];
+
+                    if (!r.parentRow) continue;
+
+                    const parentCenterX = r.parentRow.x + 14;
+
+                    const childMidY = r.y + r.height / 2;
+
+                    const childElbowX = r.x - 10;
+
+                    octx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+
+                    octx.beginPath();
+
+                    octx.moveTo(parentCenterX, r.parentRow.y + r.parentRow.height);
+
+                    octx.lineTo(parentCenterX, childMidY);
+
+                    octx.lineTo(childElbowX, childMidY);
+
+                    octx.stroke();
+
+                }
+
+
+
+                for (let i = 0; i < rows.length; i++) {
+
+                    const r = rows[i];
+
+                    const { node, x, y, width, height } = r;
+
+                    const palette = ACCENT_PALETTE[node.accent] || ACCENT_PALETTE.emerald;
+
+                    const isFolder = node.kind === 'folder';
+
+
+
+                    roundRectPath(octx, x, y, width, height, 10);
+
+                    octx.fillStyle = palette.cardBg;
+
+                    octx.fill();
+
+                    octx.lineWidth = 1.4;
+
+                    octx.strokeStyle = palette.border;
+
+                    octx.stroke();
+
+
+
+                    const midY = y + height / 2;
+
+                    octx.fillStyle = palette.icon;
+
+                    octx.font = '800 12px Inter, sans-serif';
+
+                    octx.textBaseline = 'middle';
+
+                    octx.fillText(isFolder ? (node.expanded ? '▾ 📁' : '▸ 📁') : '├─ 📄', x + 9, midY + 0.5);
+
+
+
+                    octx.fillStyle = '#f8fafc';
+
+                    octx.font = isFolder ? '800 12.5px Inter, sans-serif' : '600 12px Inter, sans-serif';
+
+                    octx.fillText(node.title, isFolder ? x + 44 : x + 46, midY + 0.5);
+
+
+
+                    if (node.badge) {
+
+                        octx.font = '800 10.5px Inter, sans-serif';
+
+                        const badgeWidth = octx.measureText(node.badge).width + 16;
+
+                        const badgeX = x + width - badgeWidth - 8;
+
+                        roundRectPath(octx, badgeX, y + 7, badgeWidth, height - 14, 6);
+
+                        octx.fillStyle = palette.badgeBg;
+
+                        octx.fill();
+
+                        octx.fillStyle = palette.badgeText;
+
+                        octx.textAlign = 'center';
+
+                        octx.fillText(node.badge, badgeX + badgeWidth / 2, midY + 0.5);
+
+                        octx.textAlign = 'left';
+
+                    }
+
+                }
+
+
+
+                const dataUrl = offCanvas.toDataURL('image/png');
+
+                const link = document.createElement('a');
+
+                link.download = `so-do-cay-thu-muc-20-cap-v9-${focusMode.toLowerCase()}.png`;
+
+                link.href = dataUrl;
+
+                document.body.appendChild(link);
+
+                link.click();
+
+                document.body.removeChild(link);
+
+                showToast('Đã tải ảnh PNG sơ đồ cây thư mục');
+
+            } catch (err) {
+
+                console.error('Lỗi xuất PNG:', err);
+
+                showToast('Không thể xuất ảnh PNG');
+
+            }
+
+        }
+
+
+
+        // =========================================================
+
+        // 6. WORKBENCH RENDERING (PAIRS, STANDINGS, RR SCORES, KO)
+
+        // =========================================================
+
+        function switchWorkTab(tabId) {
+
+            ['PAIRS', 'SCORES', 'BRACKET'].forEach((t) => {
+
+                const btn = document.getElementById(`tab-${t}`);
+
+                const panel = document.getElementById(`panel-${t}`);
+
+                const active = t === tabId;
+
+                if (btn) {
+
+                    btn.className = `work-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+
+                        active ? 'bg-emerald-400 text-slate-950 shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'
+
+                    }`;
+
+                }
+
+                if (panel) {
+
+                    panel.classList.toggle('hidden', !active);
+
+                }
+
+            });
+
+            renderAllWorkbench();
+
+        }
+
+
+
+        function updatePairName(code, newName) {
+
+            const pair = tournamentState.pairs.find(p => p.code === code);
+
+            if (!pair) return;
+
+            pair.name = newName.trim() || `Cặp ${code}`;
+
+            saveStateToStorage(false);
+
+            renderStandings();
+
+            renderRoundRobinMatches();
+
+            renderKnockoutBracket();
+
+        }
+
+
+
+        function renderPairsEditor() {
+
+            const container = document.getElementById('pairs-editor-grid');
+
+            if (!container) return;
+
+            const groups = ['A', 'B', 'C', 'D'];
+
+
+
+            container.innerHTML = groups.map((grp) => {
+
+                const items = tournamentState.pairs.filter(p => p.group === grp);
+
+                return `
+
+                    <div class="bg-slate-950/70 border border-white/10 rounded-xl p-3 space-y-2">
+
+                        <div class="text-xs font-black text-amber-300 flex items-center justify-between">
+
+                            <span>BẢNG ${grp} (5 CẶP)</span>
+
+                            <span class="text-[10px] text-slate-400">Top 2 → TK</span>
+
+                        </div>
+
+                        ${items.map((p) => `
+
+                            <div class="flex items-center gap-2">
+
+                                <span class="w-7 text-xs font-black text-emerald-300 shrink-0">${p.code}</span>
+
+                                <input
+
+                                    type="text"
+
+                                    value="${p.name.replace(/"/g, '&quot;')}"
+
+                                    onchange="updatePairName('${p.code}', this.value)"
+
+                                    class="w-full bg-slate-900 border border-white/15 focus:border-amber-400 rounded-lg px-2.5 py-1 text-xs text-white outline-none"
+
+                                    aria-label="Tên cặp ${p.code}"
+
+                                />
+
+                            </div>
+
+                        `).join('')}
+
+                    </div>
+
+                `;
+
+            }).join('');
+
+        }
+
+
+
+        function renderStandings() {
+
+            const container = document.getElementById('standings-grid');
+
+            if (!container) return;
+
+            const standings = computeGroupStandings();
+
+
+
+            container.innerHTML = ['A', 'B', 'C', 'D'].map((grp) => {
+
+                const rows = standings[grp] || [];
+
+                return `
+
+                    <div class="bg-slate-950/70 border border-white/10 rounded-xl overflow-hidden">
+
+                        <div class="px-3.5 py-2 bg-emerald-950/60 border-b border-white/10 flex items-center justify-between">
+
+                            <span class="text-xs font-black text-emerald-300">BXH BẢNG ${grp}</span>
+
+                            <span class="text-[11px] text-slate-300">Thắng = 2đ • Hiệu số game</span>
+
+                        </div>
+
+                        <div class="overflow-x-auto">
+
+                            <table class="w-full text-left text-xs">
+
+                                <thead class="text-[11px] text-slate-400 border-b border-white/10">
+
+                                    <tr>
+
+                                        <th class="py-1.5 px-2.5">#</th>
+
+                                        <th class="py-1.5 px-2">Mã</th>
+
+                                        <th class="py-1.5 px-2">Tên cặp</th>
+
+                                        <th class="py-1.5 px-1.5 text-center">Tr</th>
+
+                                        <th class="py-1.5 px-1.5 text-center">T</th>
+
+                                        <th class="py-1.5 px-1.5 text-center">B</th>
+
+                                        <th class="py-1.5 px-1.5 text-center">HS</th>
+
+                                        <th class="py-1.5 px-2.5 text-right">Điểm</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody class="divide-y divide-white/5">
+
+                                    ${rows.map((r, idx) => {
+
+                                        const isQual = idx < 2;
+
+                                        return `
+
+                                            <tr class="${isQual ? 'bg-emerald-500/10' : ''}">
+
+                                                <td class="py-1.5 px-2.5 font-extrabold ${isQual ? 'text-amber-300' : 'text-slate-400'}">${idx + 1}</td>
+
+                                                <td class="py-1.5 px-2 font-bold text-slate-200">${r.code}</td>
+
+                                                <td class="py-1.5 px-2 font-semibold text-white truncate max-w-[160px]">${r.name}</td>
+
+                                                <td class="py-1.5 px-1.5 text-center text-slate-300">${r.played}</td>
+
+                                                <td class="py-1.5 px-1.5 text-center text-emerald-300 font-bold">${r.won}</td>
+
+                                                <td class="py-1.5 px-1.5 text-center text-slate-400">${r.lost}</td>
+
+                                                <td class="py-1.5 px-1.5 text-center ${r.diff >= 0 ? 'text-sky-300' : 'text-rose-300'}">${r.diff > 0 ? '+' + r.diff : r.diff}</td>
+
+                                                <td class="py-1.5 px-2.5 text-right font-black text-amber-300">${r.pts}</td>
+
+                                            </tr>
+
+                                        `;
+
+                                    }).join('')}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join('');
+
+        }
+
+
+
+        function updateRRScore(matchNo, side, val) {
+
+            const match = tournamentState.rrMatches.find(m => m.matchNo === matchNo);
+
+            if (!match) return;
+
+            const cleaned = val === '' ? '' : Math.max(0, Math.min(20, Number(val)));
+
+            if (side === 1) match.s1 = Number.isNaN(cleaned) ? '' : cleaned;
+
+            if (side === 2) match.s2 = Number.isNaN(cleaned) ? '' : cleaned;
+
+            saveStateToStorage(false);
+
+            renderStandings();
+
+            renderKnockoutBracket();
+
+        }
+
+
+
+        function renderRoundRobinMatches() {
+
+            const container = document.getElementById('rr-matches-list');
+
+            if (!container) return;
+
+            const dayFilter = document.getElementById('filter-day-score')?.value || 'ALL';
+
+            const grpFilter = document.getElementById('filter-group-score')?.value || 'ALL';
+
+
+
+            const filtered = tournamentState.rrMatches.filter((m) => {
+
+                if (dayFilter !== 'ALL' && m.day !== dayFilter) return false;
+
+                if (grpFilter !== 'ALL' && m.group !== grpFilter) return false;
+
+                return true;
+
+            });
+
+
+
+            container.innerHTML = filtered.map((m) => {
+
+                const n1 = getPairName(m.p1);
+
+                const n2 = getPairName(m.p2);
+
+                return `
+
+                    <div class="bg-slate-950/75 border border-white/10 rounded-xl p-3 flex flex-col gap-2">
+
+                        <div class="flex items-center justify-between text-[11px]">
+
+                            <span class="font-extrabold text-amber-300">#${m.matchNo} • Bảng ${m.group} • Sân ${m.court}</span>
+
+                            <span class="text-slate-300 font-semibold">${m.dateLabel} • ${m.time} (42p)</span>
+
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 text-xs">
+
+                            <span class="font-semibold text-white truncate flex-1" title="${n1}">${m.p1} — ${n1}</span>
+
+                            <input
+
+                                type="number"
+
+                                min="0"
+
+                                max="20"
+
+                                value="${m.s1}"
+
+                                onchange="updateRRScore(${m.matchNo}, 1, this.value)"
+
+                                class="w-12 bg-slate-900 border border-white/15 focus:border-emerald-400 rounded-lg px-1.5 py-1 text-center font-extrabold text-emerald-300 outline-none"
+
+                                aria-label="Tỷ số ${m.p1} trận ${m.matchNo}"
+
+                            />
+
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 text-xs">
+
+                            <span class="font-semibold text-white truncate flex-1" title="${n2}">${m.p2} — ${n2}</span>
+
+                            <input
+
+                                type="number"
+
+                                min="0"
+
+                                max="20"
+
+                                value="${m.s2}"
+
+                                onchange="updateRRScore(${m.matchNo}, 2, this.value)"
+
+                                class="w-12 bg-slate-900 border border-white/15 focus:border-emerald-400 rounded-lg px-1.5 py-1 text-center font-extrabold text-emerald-300 outline-none"
+
+                                aria-label="Tỷ số ${m.p2} trận ${m.matchNo}"
+
+                            />
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join('');
+
+        }
+
+
+
+        function updateKOScore(koId, field, val) {
+
+            const ko = tournamentState.knockout[koId];
+
+            if (!ko) return;
+
+            const cleaned = val === '' ? '' : Math.max(0, Math.min(20, Number(val)));
+
+            ko[field] = Number.isNaN(cleaned) ? '' : cleaned;
+
+            saveStateToStorage(false);
+
+            renderKnockoutBracket();
+
+        }
+
+
+
+        function renderKnockoutBracket() {
+
+            const container = document.getElementById('knockout-bracket-grid');
+
+            if (!container) return;
+
+
+
+            const standings = computeGroupStandings();
+
+            const { seeds, bkSeeds, ckSeed, champion } = getKnockoutTeamsAndWinners(standings);
+
+
+
+            const renderMatchCard = (koId, t1, t2, hasTieBreak) => {
+
+                const ko = tournamentState.knockout[koId];
+
+                return `
+
+                    <div class="bg-slate-950/80 border border-white/15 rounded-xl p-3.5 space-y-2.5">
+
+                        <div class="flex items-center justify-between text-[11px]">
+
+                            <span class="font-black text-sky-300">${ko.id} • ${ko.court}</span>
+
+                            <span class="font-bold text-amber-300">${ko.time}</span>
+
+                        </div>
+
+                        <div class="text-[11px] text-slate-400">${ko.rule}</div>
+
+
+
+                        <div class="flex items-center justify-between gap-2 text-xs">
+
+                            <span class="font-bold text-white truncate flex-1">${t1.code !== 'TBD' ? `[${t1.code}] ` : ''}${t1.name}</span>
+
+                            <input
+
+                                type="number"
+
+                                min="0"
+
+                                max="20"
+
+                                value="${ko.s1}"
+
+                                onchange="updateKOScore('${koId}', 's1', this.value)"
+
+                                class="w-12 bg-slate-900 border border-white/15 focus:border-sky-400 rounded-lg px-1.5 py-1 text-center font-extrabold text-sky-300 outline-none"
+
+                                aria-label="Tỷ số đội 1 ${koId}"
+
+                            />
+
+                        </div>
+
+
+
+                        <div class="flex items-center justify-between gap-2 text-xs">
+
+                            <span class="font-bold text-white truncate flex-1">${t2.code !== 'TBD' ? `[${t2.code}] ` : ''}${t2.name}</span>
+
+                            <input
+
+                                type="number"
+
+                                min="0"
+
+                                max="20"
+
+                                value="${ko.s2}"
+
+                                onchange="updateKOScore('${koId}', 's2', this.value)"
+
+                                class="w-12 bg-slate-900 border border-white/15 focus:border-sky-400 rounded-lg px-1.5 py-1 text-center font-extrabold text-sky-300 outline-none"
+
+                                aria-label="Tỷ số đội 2 ${koId}"
+
+                            />
+
+                        </div>
+
+
+
+                        ${hasTieBreak ? `
+
+                            <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
+
+                                <span class="text-purple-300 font-bold">TB7 (cách 2, max 10):</span>
+
+                                <div class="flex items-center gap-1.5">
+
+                                    <input
+
+                                        type="number"
+
+                                        min="0"
+
+                                        max="10"
+
+                                        placeholder="TB1"
+
+                                        value="${ko.tb1}"
+
+                                        onchange="updateKOScore('${koId}', 'tb1', this.value)"
+
+                                        class="w-12 bg-slate-900 border border-purple-400/30 rounded-lg px-1.5 py-0.5 text-center font-bold text-purple-200 outline-none"
+
+                                    />
+
+                                    <span class="text-slate-500">:</span>
+
+                                    <input
+
+                                        type="number"
+
+                                        min="0"
+
+                                        max="10"
+
+                                        placeholder="TB2"
+
+                                        value="${ko.tb2}"
+
+                                        onchange="updateKOScore('${koId}', 'tb2', this.value)"
+
+                                        class="w-12 bg-slate-900 border border-purple-400/30 rounded-lg px-1.5 py-0.5 text-center font-bold text-purple-200 outline-none"
+
+                                    />
+
+                                </div>
+
+                            </div>
+
+                        ` : ''}
+
+                    </div>
+
+                `;
+
+            };
+
+
+
+            container.innerHTML = `
+
+                <!-- Col 1: Tứ kết -->
+
+                <div class="space-y-3">
+
+                    <div class="text-xs font-black text-sky-300 uppercase tracking-wide">
+
+                        Tứ kết (15:00–16:29 • Nghỉ 5p giữa lượt)
+
+                    </div>
+
+                    ${renderMatchCard('TK-01', seeds['TK-01'].t1, seeds['TK-01'].t2, false)}
+
+                    ${renderMatchCard('TK-02', seeds['TK-02'].t1, seeds['TK-02'].t2, false)}
+
+                    ${renderMatchCard('TK-03', seeds['TK-03'].t1, seeds['TK-03'].t2, false)}
+
+                    ${renderMatchCard('TK-04', seeds['TK-04'].t1, seeds['TK-04'].t2, false)}
+
+                </div>
+
+
+
+                <!-- Col 2: Bán kết -->
+
+                <div class="space-y-3">
+
+                    <div class="text-xs font-black text-purple-300 uppercase tracking-wide">
+
+                        Bán kết (16:34–17:16 • Nghỉ 5p • TB7)
+
+                    </div>
+
+                    ${renderMatchCard('BK-01', bkSeeds['BK-01'].t1, bkSeeds['BK-01'].t2, true)}
+
+                    ${renderMatchCard('BK-02', bkSeeds['BK-02'].t1, bkSeeds['BK-02'].t2, true)}
+
+                </div>
+
+
+
+                <!-- Col 3: Chung kết & Tiệc Gala -->
+
+                <div class="space-y-3">
+
+                    <div class="text-xs font-black text-rose-300 uppercase tracking-wide">
+
+                        Chung kết &amp; Tiệc Gala (17:21–18:03)
+
+                    </div>
+
+                    ${renderMatchCard('CK-01', ckSeed.t1, ckSeed.t2, true)}
+
+                    <div class="bg-gradient-to-br from-rose-950/80 to-amber-950/60 border border-rose-400/40 rounded-xl p-4 space-y-1.5">
+
+                        <div class="text-xs font-black text-amber-300">🏆 NHÀ VÔ ĐỊCH</div>
+
+                        <div class="text-sm font-extrabold text-white">
+
+                            ${champion.code !== 'TBD' ? `[${champion.code}] ` : ''}${champion.name}
+
+                        </div>
+
+                        <div class="pt-2 border-t border-white/10 text-xs text-rose-200 font-bold">
+
+                            🥂 TIỆC GALA: Sau 18:03 (dự kiến 18:15)
+
+                        </div>
+
+                        <div class="text-[11px] text-slate-300">
+
+                            Chung kết 42 phút kết thúc lúc 18:03, nối tiếp Tiệc Gala giao lưu &amp; trao giải.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        function renderAllWorkbench() {
+
+            renderPairsEditor();
+
+            renderStandings();
+
+            renderRoundRobinMatches();
+
+            renderKnockoutBracket();
+
+        }
+
+
+
+        let toastTimer = null;
+
+        function showToast(msg) {
+
+            const toast = document.getElementById('toast');
+
+            const msgEl = document.getElementById('toast-msg');
+
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = msg;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(() => {
+
+                toast.classList.add('translate-y-20', 'opacity-0');
+
+                toast.classList.remove('translate-y-0', 'opacity-100');
+
+            }, 2200);
+
+        }
+
+
+
+        // =========================================================
+
+        // 7. INITIALIZATION
+
+        // =========================================================
+
+        window.addEventListener('resize', resizeCanvas);
+
+        window.addEventListener('DOMContentLoaded', () => {
+
+            loadStateFromStorage();
+
+            setFocusMode('ALL');
+
+            switchWorkTab('PAIRS');
+
+            resizeCanvas();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
